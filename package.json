@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "UnionTech AI (ai.uniontech.com) provider plugin for magpie: many UTxxxxxx accounts, one API key each, endpoints scanned per base.",
   "type": "module",
+  "author": "groveer <groveer@outlook.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Groveer/magpie-utai.git"
+  },
+  "homepage": "https://github.com/Groveer/magpie-utai#readme",
+  "bugs": {
+    "url": "https://github.com/Groveer/magpie-utai/issues"
+  },
   "main": "./src/index.mjs",
   "exports": {
     ".": "./src/index.mjs"
