@@ -20,7 +20,7 @@ test("the provider is declared for magpie's config", async () => {
   const p = await plugin()
   const config = {}
   await p.config(config)
-  assert.equal(config.provider.utai.name, "UnionTech AI")
+  assert.equal(config.provider.utai.name, "UT 账号平台")
   assert.equal(config.provider.utai.npm, "@ai-sdk/openai-compatible")
   assert.equal(config.provider.utai.api, "https://ai.uniontech.com/v1")
   assert.deepEqual(config.provider.utai.models, {})
@@ -190,7 +190,7 @@ test("the account's card shows the endpoints its base answers", async () => {
   try {
     const p = await plugin()
     const usage = await p.auth.usage(async () => ({ type: "api", key: KEY, metadata: { baseURL: srv.baseURL, email: "UT123456" } }), {}, {})
-    assert.equal(usage.plan, "UnionTech AI")
+    assert.equal(usage.plan, "UT 账号平台")
     assert.equal(usage.user, "UT123456")
     assert.equal(usage.windows.length, 1)
     assert.match(usage.windows[0].display, /对话 ✓/)

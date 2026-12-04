@@ -4,7 +4,7 @@
 
 首个版本。
 
-- 统信 AI（`https://ai.uniontech.com/UTxxxxxx/v1`）供应商：一个账户一个 UT 路径、
+- UT 账号（`https://ai.uniontech.com/UTxxxxxx/v1`）供应商：一个账户一个 UT 路径、
   一个 API Key，可同时保存多个账户。
 - 登录时读一次模型列表校验 Key；支持文本（`UT000001,API_KEY`）与 JSON 两种格式
   的批量导入，逐条校验并回报哪一行失败（不回报完整 Key）。

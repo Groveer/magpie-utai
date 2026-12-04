@@ -1,12 +1,12 @@
 // Where an account lives and who it is.
 //
-// A UnionTech AI account is a UTxxxxxx path on the service: its OpenAI base
+// A UT account is a UTxxxxxx path on the service: its OpenAI base
 // is https://ai.uniontech.com/UTxxxxxx/v1, one API key each. A deployment
 // may sit elsewhere (a proxy, a test server), so a full URL is taken as
 // well, and the account is read off it.
 
 export const PROVIDER = "utai"
-export const PROVIDER_NAME = "UnionTech AI"
+export const PROVIDER_NAME = "UT 账号平台"
 export const ORIGIN = "https://ai.uniontech.com"
 export const HOST = "ai.uniontech.com"
 // The API is OpenAI's: /chat/completions, /embeddings, ... not the

@@ -1,4 +1,4 @@
-// The UnionTech AI provider for magpie.
+// The UT account provider for magpie.
 //
 // One account is one UTxxxxxx path on the service, with its own API key:
 // https://ai.uniontech.com/UTxxxxxx/v1. Magpie keeps as many as are

@@ -1,6 +1,6 @@
 # magpie-utai
 
-统信 AI（`https://ai.uniontech.com`）的 magpie 供应商插件。
+UT 账号（`https://ai.uniontech.com`）的 magpie 供应商插件。
 
 一个账户 = 服务上的一个 UT 路径，各带自己的 API Key：
 
@@ -19,7 +19,7 @@ magpie plugin add ./magpie-deepin     # 本地目录
 magpie plugin add magpie-utai         # 或已发布到 npm 时
 ```
 
-装好后在 magpie 的供应商里选 **UnionTech AI** 登录。
+装好后在 magpie 的供应商里选 **UT 账号平台** 登录。
 
 ## 登录一个账户
 
