@@ -184,18 +184,24 @@ test("a base whose models are all unsupported says why", async () => {
   }
 })
 
-test("the account's card shows the endpoints its base answers", async () => {
+test("the account's card carries no usage the service never reports", async () => {
   const srv = await vendor()
   clearScanCache()
   try {
     const p = await plugin()
-    const usage = await p.auth.usage(async () => ({ type: "api", key: KEY, metadata: { baseURL: srv.baseURL, email: "UT123456" } }), {}, {})
-    assert.equal(usage.plan, "UT 账号平台")
+    const auth = { type: "api", key: KEY, metadata: { baseURL: srv.baseURL, email: "UT123456" } }
+    const usage = await p.auth.usage(async () => auth, {}, {})
     assert.equal(usage.user, "UT123456")
-    assert.equal(usage.windows.length, 1)
-    assert.match(usage.windows[0].display, /对话 ✓/)
-    assert.match(usage.windows[0].display, /重排 ✗/)
+    assert.equal(usage.plan, undefined)
+    assert.equal(usage.windows, undefined)
+    assert.equal(usage.balance, undefined)
+    assert.equal(usage.error, undefined)
+    assert.equal(usage.signIn, "kept")
     assert.deepEqual(usage.actions, [{ id: "scan-endpoints", label: "重新扫描端点" }])
+    // the endpoints the base answers are the scan's to tell, not the card's
+    const seen = await p.auth.action(async () => auth, {}, { id: "scan-endpoints" })
+    assert.match(seen.message, /对话 ✓/)
+    assert.match(seen.message, /重排 ✗/)
   } finally {
     await srv.close()
   }

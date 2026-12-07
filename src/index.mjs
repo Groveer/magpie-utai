@@ -23,10 +23,10 @@ import {
   metadataOf,
   normalizeBase,
 } from "./base.mjs"
-import { maskKey, normalizeKey } from "./http.mjs"
+import { errorOf, maskKey, normalizeKey, request } from "./http.mjs"
 import { parseAccounts } from "./accounts.mjs"
 import { buildModels } from "./models.mjs"
-import { clearScans, endpointsOf, mapLimit, scanBase, scanMessage } from "./scan.mjs"
+import { clearScans, mapLimit, scanBase, scanMessage } from "./scan.mjs"
 
 // The scan is the plugin's own step, asked for from the account's card.
 const SCAN_ACTION = "scan-endpoints"
@@ -190,6 +190,10 @@ export const UtaiPlugin = async (input = {}, options = {}) => {
         }
       },
 
+      // The service reports no usage at all. A card with numbers made up
+      // for it would be a lie, and the endpoints a base answers are not
+      // usage either, so the card carries only what is true: the account,
+      // a read that says its key still works, and the scan's own button.
       usage: async (getAuth, provider, { signal } = {}) => {
         const auth = (await getAuth()) ?? {}
         const base = baseOfAuth(auth)
@@ -198,14 +202,9 @@ export const UtaiPlugin = async (input = {}, options = {}) => {
         const actions = [{ id: SCAN_ACTION, label: SCAN_LABEL }]
         if (!base || !key) return { error: "账户缺少地址或 API Key，请重新登录", actions }
         try {
-          const record = await scanBase({ baseURL: base, key, signal, deep: scanEnabled() })
-          return {
-            plan: PROVIDER_NAME,
-            user: account,
-            signIn: "kept",
-            windows: [{ name: "端点", used: null, display: endpointsOf(record) }],
-            actions,
-          }
+          const res = await request(`${base}/models`, { key, signal })
+          if (!res.ok) throw errorOf(res.status, res.text, "读取模型列表")
+          return { user: account, signIn: "kept", actions }
         } catch (err) {
           return { error: err.message, signIn: err.signIn === "expired" ? "expired" : "", actions }
         }

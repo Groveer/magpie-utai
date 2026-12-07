@@ -1,6 +1,6 @@
 {
   "name": "magpie-utai",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "UT account (ai.uniontech.com) provider plugin for magpie: many UTxxxxxx accounts, one API key each, endpoints scanned per base.",
   "type": "module",
   "author": "groveer <groveer@outlook.com>",
